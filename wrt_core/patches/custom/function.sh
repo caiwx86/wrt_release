@@ -292,6 +292,11 @@ function add_other_package() {
 }
 
 
+function add_ttyd_webui() {
+  # Web 终端：ttyd 走 nginx 同源反代 /ttyd/，http/https 下都能打开
+  bash "$CUSTOM_PATCH_DIR/ttyd/install_ttyd_webui.sh" "$BASE_PATH" || exit 1
+}
+
 function add_defaults_settings() {
   # 添加默认设置脚本
   if [[ ! -d "files/etc/uci-defaults" ]]; then
@@ -405,4 +410,5 @@ add_other_package
 set_menu() { bash $CUSTOM_PATCH_DIR/menu-reorg.sh;}; set_menu
 fix_luci_ubus
 add_defaults_settings
+add_ttyd_webui
 generate_config && cat $config_file

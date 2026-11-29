@@ -1,0 +1,14 @@
+#!/bin/sh
+# LuCI 的 ttyd 页面用 iframe 打开 http://<host>:7681：https 下会被浏览器当作
+# 混合内容拦截，而且 ttyd 只绑定 br-lan，换个地址访问也是拒绝连接。
+# 这里把 ttyd 收进 nginx 的同源路径 /ttyd/，http 与 https 都能用。
+[ -x /usr/sbin/nginx ] || exit 0
+[ -x /usr/bin/ttyd ] || exit 0
+[ -f /etc/nginx/conf.d/ttyd.locations ] || exit 0
+uci -q get ttyd.@ttyd[0] >/dev/null 2>&1 || exit 0
+
+uci -q set ttyd.@ttyd[0].interface='lo'
+uci -q set ttyd.@ttyd[0].base_path='/ttyd/'
+uci -q set ttyd.@ttyd[0].url_override='/ttyd/'
+uci -q commit ttyd
+exit 0
