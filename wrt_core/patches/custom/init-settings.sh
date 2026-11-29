@@ -36,18 +36,6 @@
 # uci set fstab.@global[0].check_fs=1
 # uci commit fstab
 
-chmod +x /usr/bin/adguard_update_dhcp_leases.sh
-# 定义要查找的Cron任务
-CRON_JOB="*/15 * * * * /usr/bin/adguard_update_dhcp_leases.sh"
-# 定义cron文件路径
-CRON_FILE="/etc/crontabs/root"
-# 检查Cron任务是否已存在
-if grep -Fxq "$CRON_JOB" "$CRON_FILE"; then
-    echo "Cron任务已存在，不需要添加。"
-else
-    echo "$CRON_JOB" >> "$CRON_FILE"
-    echo "Cron任务已添加到 $CRON_FILE。"
-fi
 # 设置Cron日志级别为9（详细日志）
 uci set system.@system[0].cronloglevel='9'
 uci commit system
