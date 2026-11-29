@@ -339,6 +339,34 @@ function add_ghfu() {
   echo "CONFIG_PACKAGE_luci-app-ghfu=y" >> $config_file
 }
 
+# nginx-mod-ubus (ngx_http_ubus_module) segfaults in this nginx build: every
+# request to /ubus kills an nginx worker ("exited on signal 11"). LuCI probes
+# /ubus once per session and then falls back to /cgi-bin/luci/admin/ubus, so
+# ship a uci-defaults that points LuCI at the working endpoint and disables the
+# crashing location before nginx starts.
+fix_luci_ubus() {
+  local dir="$PATH/package/base-files/files/etc/uci-defaults"
+  mkdir -p "$dir"
+  cat > "$dir/99-luci-ubus-fix" <<'EOF'
+#!/bin/sh
+# ngx_http_ubus_module segfaults on this build: every request to /ubus kills an
+# nginx worker. Use LuCI's dispatcher endpoint instead and disable /ubus.
+if [ -f /etc/config/luci ] && uci -q get luci.main >/dev/null 2>&1; then
+	uci -q set luci.main.ubuspath='/cgi-bin/luci/admin/ubus'
+	uci -q commit luci
+fi
+
+loc=/etc/nginx/conf.d/luci.locations
+if [ -f "$loc" ] && grep -q '^location /ubus {' "$loc"; then
+	sed -i '/^location \/ubus {/,/^}/ s/^/# /' "$loc"
+	[ -x /etc/init.d/nginx ] && /etc/init.d/nginx reload >/dev/null 2>&1
+fi
+
+exit 0
+EOF
+  chmod 755 "$dir/99-luci-ubus-fix"
+}
+
 # 主要执行程序
 # 解决配置文件未换行问题
 echo "" >> $config_file
@@ -373,5 +401,6 @@ remove_package luci-app-argon-config luci-app-oaf luci-app-pbr luci-app-vlmcsd l
 remove_package cups luci-app-cupsd
 add_other_package
 set_menu() { bash $CUSTOM_PATCH_DIR/menu-reorg.sh;}; set_menu
+fix_luci_ubus
 add_defaults_settings
 generate_config && cat $config_file
