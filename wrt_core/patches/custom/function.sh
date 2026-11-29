@@ -345,7 +345,9 @@ function add_ghfu() {
 # ship a uci-defaults that points LuCI at the working endpoint and disables the
 # crashing location before nginx starts.
 fix_luci_ubus() {
-  local dir="$PATH/package/base-files/files/etc/uci-defaults"
+  local root="${BASE_PATH:-$PWD}" dir
+  dir="$root/package/base-files/files/etc/uci-defaults"
+  [ -d "$root/package/base-files" ] || { echo "base-files not found, skip luci ubus fix"; return 0; }
   mkdir -p "$dir"
   cat > "$dir/99-luci-ubus-fix" <<'EOF'
 #!/bin/sh
