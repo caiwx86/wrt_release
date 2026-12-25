@@ -21,10 +21,10 @@ These fixtures are immutable upstream inputs for the VIKINGYFY `owrt` source
 isolation and zero-fuzz patch tests.
 
 - Source: `VIKINGYFY/immortalwrt` branch `owrt`, commit
-  `b516c96c4410dabd3949ed5bbc29535d61f94c0c`.
+  `734063f4543ac9dff62f2592839f16a2b060e65d`.
 - `vikingyfy-owrt-mac80211.uc`:
   `package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc`,
-  blob `f39d218a346ae22d86f52c7be4e1e0c77f1f14cb`.
+  blob `d9d90fd4638eb1fe5cb9e8c82e24d90b2b284f52`.
 - `vikingyfy-owrt-10-wifi-detect`:
   `package/network/config/wifi-scripts/files/etc/hotplug.d/ieee80211/10-wifi-detect`,
   blob `1be470a438d365f3b5da51ba6d0769ea336f8641`.
@@ -44,9 +44,21 @@ against `pbr 1.2.4-2` (where the Netflix user include moved to `.uc`).
 - `pbr-1.2.4.config`: `net/pbr/files/etc/config/pbr`,
   blob `2fae9ee166ed71e49550bf226bf17f2af5333435`.
 
-## LuCI usteer status rendering
+## OpenAppFilter startup (#231)
 
-`usteer-render.inc` contains lines 454–490 of `applications/luci-app-usteer/htdocs/luci-static/resources/view/usteer/usteer.js`
-from `immortalwrt/luci` (`openwrt-25.12`, commit `f3a8385c9ed93ded6a6ed61ee481a08d6864dc99`,
-blob `92bde597c456b142dbc4f4b10e0bb3f7947c59df`, captured 2026-12-18).
-Only the indentation on blank line 477 was removed. Run `bash tests/usteer.sh` with Node.js installed.
+`oaf-appfilter.init` comes from `destan19/OpenAppFilter` master, commit
+`282ea051b10a4c0ffc67037d631793b655c50b9d`, `open-app-filter/files/appfilter.init`,
+blob `e309e46b452b9a06c6c8607fb9c8d2828a441991` (2026-12-21).
+Only trailing whitespace on a blank line was removed. Run `bash tests/oaf.sh`
+to exercise the default configuration and service startup without a router.
+
+## NetWiz automatic service wakeup (#235)
+
+`huchd0/luci-app-netwiz` master at `e4fab9c191d8c554be87fd9539069cc075a05836`
+(1.7.5, 2026-12-24), under `luci-app-netwiz/root/usr/libexec/rpcd/`:
+
+- `netwiz`: lines 1–4 and 49–78, blob `054d81840ad8217b33456e8affe13194c886d212`.
+- `netwiz_dev`: lines 1–4 and 23–44, blob `d44f6526abdb271b0cccd26b263581a6578feb54`.
+
+These excerpts retain the complete wakeup functions, with whitespace on blank
+lines removed. Run `bash tests/netwiz.sh` to exercise them against isolated services.
