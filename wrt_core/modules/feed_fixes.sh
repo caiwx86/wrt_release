@@ -147,7 +147,8 @@ disable_netwiz_proxy_wakeup() {
     local package_dir="$(get_custom_feed_worktree_dir)/luci-app-netwiz"
     local patch_file="$BASE_PATH/patches/netwiz-no-proxy-wakeup.patch"
     local rpcd="$package_dir/root/usr/libexec/rpcd"
-    local patch_args=(--fuzz=0 --no-backup-if-mismatch -d "$package_dir" -p1)
+    # 上游 netwiz_dev 的空行可能带行尾空格，--ignore-whitespace 避免纯空白漂移导致构建失败。
+    local patch_args=(--fuzz=0 --ignore-whitespace --no-backup-if-mismatch -d "$package_dir" -p1)
 
     if [[ ! -f "$rpcd/netwiz" || ! -f "$rpcd/netwiz_dev" || ! -s "$patch_file" ]]; then
         echo "错误：缺少 NetWiz RPC 脚本或代理唤醒补丁：$rpcd、$patch_file" >&2

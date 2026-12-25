@@ -55,6 +55,13 @@ disable_netwiz_proxy_wakeup
 diff -r once "$rpcd"
 echo 'PASS: repeated application leaves both files unchanged'
 
+# Upstream netwiz_dev (v1.7.5) has trailing whitespace on the blank line after dns_apps.
+cp "$ROOT/tests/fixtures/netwiz" "$rpcd/netwiz"
+sed '/local dns_apps=/{n;s/^$/    /;}' "$ROOT/tests/fixtures/netwiz_dev" >"$rpcd/netwiz_dev"
+disable_netwiz_proxy_wakeup
+diff -r once "$rpcd"
+echo 'PASS: tolerates upstream trailing whitespace'
+
 reject_drift() {
     cp -R "$rpcd" before
     if disable_netwiz_proxy_wakeup >patch.log 2>&1; then
