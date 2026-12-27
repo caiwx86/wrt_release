@@ -279,7 +279,10 @@ function add_other_package() {
   # echo "CONFIG_PACKAGE_gdisk=y" >> $config_file
   # luci-app-mwan3
   # echo "CONFIG_PACKAGE_luci-app-mwan3=y" >> $config_file
-  
+  # 默认启用smartdns
+  echo "CONFIG_PACKAGE_luci-app-smartdns=y" >> $config_file
+  echo "CONFIG_PACKAGE_luci-app-smartdns_INCLUDE_smartdns_ui=y" >> $config_file
+
   ########################### 修改 DNSMASQ 配置 ###########################
   dnsmasq_config=package/network/services/dnsmasq/files/
   # 修改 DNSMASQ 53 端口为 253
