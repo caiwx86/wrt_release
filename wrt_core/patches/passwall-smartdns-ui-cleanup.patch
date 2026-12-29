@@ -1,9 +1,10 @@
 --- a/luasrc/model/cbi/passwall/client/global.lua
 +++ b/luasrc/model/cbi/passwall/client/global.lua
-@@ -656,86 +656,6 @@ o.cfgvalue = function(t, n)
+@@ -729,87 +729,7 @@
+ 	return s
  end
  o:depends("log_chinadns_ng", "1")
- 
+-
 -if has_smartdns then
 -	o = s:taboption("log", Flag, "log_smartdns", translate("Enable") .. " SmartDNS " .. translate("Log"))
 -	o.default = "0"
@@ -48,7 +49,7 @@
 -		o.default = "0"
 -		o.rmempty = false
 -		o:depends("dns_shunt", "smartdns")
--
+ 
 -		o = s:taboption("log", Value, "smartdns_ui_port", translate("WebUI Port"))
 -		o.default = "9880"
 -		o.datatype = "range(1,65535)"
@@ -89,7 +90,7 @@
  o.cfgvalue = function(t, n)
 --- a/luasrc/view/passwall/global/footer.htm
 +++ b/luasrc/view/passwall/global/footer.htm
-@@ -198,7 +198,7 @@ local sid = "@global[0]"
+@@ -272,7 +272,7 @@
  		};
  
  		const initDnsSelect = (dns_select) => {
@@ -98,7 +99,7 @@
  				addLogLink(dns_select);
  			}
  			if (dns_select._dnsLogBinded) return;
-@@ -209,7 +209,7 @@ local sid = "@global[0]"
+@@ -283,7 +283,7 @@
  				if (existingLogLink) {
  					existingLogLink.remove();
  				}
@@ -107,7 +108,7 @@
  					addLogLink(dns_select);
  				}
  			});
-@@ -224,7 +224,7 @@ local sid = "@global[0]"
+@@ -298,7 +298,7 @@
  			logLink.href = "#";
  			logLink.className = "dns-log-link";
  			logLink.style.marginLeft = "10px";
