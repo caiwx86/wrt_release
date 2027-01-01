@@ -385,7 +385,7 @@ add_netspeedtest
 add_wechatpush
 add_ghfu
 add_adguardhome() { add_luci_app adguardhome; }; add_adguardhome
-add_bandix() { add_luci_app bandix-plus; }; add_bandix
+# add_bandix() { add_luci_app bandix-plus; }; add_bandix
 # add_daede() { add_apps dae daed luci-app-daede; }; add_daede
 add_honk() { add_luci_app honk; }; add_honk
 add_nps() { add_luci_app npc; remove_package nps; echo "CONFIG_PACKAGE_npc=y" >> $config_file; }; add_nps
@@ -393,7 +393,7 @@ add_watchdog() { add_luci_app watchdog; }; add_watchdog
 # add_mosdns() { add_luci_app mosdns; add_apps geo2txt; }; add_mosdns
 add_netdata() { add_luci_app netdata; }; add_netdata
 add_taskplan() { add_apps luci-app-taskplan; }; add_taskplan
-add_uugamebooster() { add_luci_app uugamebooster; }; add_uugamebooster
+# add_uugamebooster() { add_luci_app uugamebooster; }; add_uugamebooster
 add_oxidns() { add_luci_app oxidns; echo "CONFIG_PACKAGE_oxidns-webui=y" >> $config_file; }; add_oxidns
 add_pushbot() { add_apps luci-app-pushbot; }; add_pushbot
 add_keepalived() { add_apps keepalived luci-app-keepalived-ha; }; add_keepalived
@@ -411,7 +411,7 @@ add_ros-hosts() { add_apps luci-app-ros-hosts; }; add_ros-hosts
 # theme_aurora() { add_apps luci-theme-aurora luci-app-aurora-config; }; theme_aurora
 # theme_footstrap() { add_apps luci-theme-footstrap; }; theme_footstrap
 remove_package luci-app-argon-config luci-app-oaf luci-app-pbr luci-app-vlmcsd luci-app-mosdns mosdns
-remove_package cups luci-app-cupsd
+remove_package cups luci-app-cupsd  luci-app-netwiz
 add_other_package
 set_menu() { bash $CUSTOM_PATCH_DIR/menu-reorg.sh;}; set_menu
 fix_luci_ubus
